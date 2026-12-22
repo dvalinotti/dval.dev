@@ -9,22 +9,22 @@
         :img-attrs="{ class: 'rounded-md' }" />
     </template>
     <template #text>
-      <div class="flex items-center mb-1">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
         <h2 class="text-xl font-bold leading-5 mb-0 dark:text-white">
           {{ project.title }}
         </h2>
         <span
           v-if="project.isBeta"
-          class="bg-red-600 rounded-md text-white text-xs py-1 px-2 ml-2 font-bold">
+          class="bg-red-600 rounded-md text-white text-xs py-1 px-2 font-bold">
           BETA
         </span>
+        <span
+          v-if="showCategory"
+          class="category-pill text-sm leading-4 font-semibold rounded-full py-0.5 px-2.5"
+          :style="{ '--pill-color': pillColor }">
+          {{ categoryLabel }}
+        </span>
       </div>
-      <p
-        v-if="showCategory"
-        class="category-pill inline-block text-sm font-semibold rounded-full py-0.5 px-2.5 mb-2"
-        :style="{ '--pill-color': pillColor }">
-        {{ categoryLabel }}
-      </p>
       <p class="italic dark:text-white mb-3">{{ project.company }}</p>
       <ContentRenderer :value="project" class="mb-4 dark:text-gray-200" />
       <div class="flex items-center justify-start mb-2">
