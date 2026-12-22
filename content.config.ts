@@ -26,6 +26,7 @@ export default defineContentConfig({
         company: z.string(),
         github: z.string().optional(),
         liveUrl: z.string().optional(),
+        appStore: z.string().optional(),
         readMoreUrl: z.string().optional(),
         npm: z.string().optional()
       })

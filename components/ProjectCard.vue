@@ -31,6 +31,14 @@
           <ButtonSimple color="blue">GitHub Repo</ButtonSimple>
         </a>
         <a
+          v-if="project.appStore"
+          :href="project.appStore"
+          target="_blank"
+          :aria-label="`${project.title} on the App Store`"
+          rel="noopener">
+          <ButtonSimple color="green">App Store</ButtonSimple>
+        </a>
+        <a
           v-if="hasLiveUrl || hasReadMoreUrl"
           :href="urlButtonHref"
           target="_blank"
