@@ -19,6 +19,12 @@
           BETA
         </span>
       </div>
+      <p
+        v-if="showCategory"
+        class="category-pill inline-block text-sm font-semibold rounded-full py-0.5 px-2.5 mb-2"
+        :style="{ '--pill-color': pillColor }">
+        {{ categoryLabel }}
+      </p>
       <p class="italic dark:text-white mb-3">{{ project.company }}</p>
       <ContentRenderer :value="project" class="mb-4 dark:text-gray-200" />
       <div class="flex items-center justify-start mb-2">
@@ -64,7 +70,20 @@
 <script setup lang="ts">
 const props = defineProps<{
   project: Record<string, unknown>
+  // Shows "Personal" or "Professional" above the card's company line.
+  showCategory?: boolean
 }>()
+
+const isProfessional = computed(() => props.project.tag === 'professional')
+const categoryLabel = computed(() =>
+  isProfessional.value ? 'Professional' : 'Personal'
+)
+// The project's own accentColor, else the site's blue or green for its category.
+const pillColor = computed(
+  () =>
+    (props.project.accentColor as string | undefined) ??
+    (isProfessional.value ? '#0078bf' : 'rgb(4 134 96)')
+)
 
 const hasLiveUrl = computed(() => props.project.liveUrl)
 const hasReadMoreUrl = computed(
@@ -77,3 +96,14 @@ const urlButtonHref = computed(() =>
   hasLiveUrl.value ? props.project.liveUrl : props.project.readMoreUrl
 )
 </script>
+
+<style scoped>
+.category-pill {
+  color: var(--pill-color);
+  background-color: color-mix(in srgb, var(--pill-color) 14%, transparent);
+}
+.dark .category-pill {
+  color: color-mix(in srgb, var(--pill-color) 55%, white);
+  background-color: color-mix(in srgb, var(--pill-color) 30%, transparent);
+}
+</style>

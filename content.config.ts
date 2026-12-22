@@ -22,6 +22,8 @@ export default defineContentConfig({
         imageAlt: z.string(),
         position: z.number(),
         isBeta: z.boolean().optional(),
+        isNew: z.boolean().optional(),
+        accentColor: z.string().optional(),
         tag: z.string(),
         company: z.string(),
         github: z.string().optional(),
