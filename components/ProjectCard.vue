@@ -9,14 +9,20 @@
         :img-attrs="{ class: 'rounded-md' }" />
     </template>
     <template #text>
-      <div class="flex items-center mb-1">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
         <h2 class="text-xl font-bold leading-5 mb-0 dark:text-white">
           {{ project.title }}
         </h2>
         <span
           v-if="project.isBeta"
-          class="bg-red-600 rounded-md text-white text-xs py-1 px-2 ml-2 font-bold">
+          class="bg-red-600 rounded-md text-white text-xs py-1 px-2 font-bold">
           BETA
+        </span>
+        <span
+          v-if="showCategory"
+          class="category-pill text-sm leading-4 font-semibold rounded-full py-0.5 px-2.5"
+          :style="{ '--pill-color': pillColor }">
+          {{ categoryLabel }}
         </span>
       </div>
       <p class="italic dark:text-white mb-3">{{ project.company }}</p>
@@ -64,7 +70,20 @@
 <script setup lang="ts">
 const props = defineProps<{
   project: Record<string, unknown>
+  // Shows "Personal" or "Professional" above the card's company line.
+  showCategory?: boolean
 }>()
+
+const isProfessional = computed(() => props.project.tag === 'professional')
+const categoryLabel = computed(() =>
+  isProfessional.value ? 'Professional' : 'Personal'
+)
+// The project's own accentColor, else the site's blue or green for its category.
+const pillColor = computed(
+  () =>
+    (props.project.accentColor as string | undefined) ??
+    (isProfessional.value ? '#0078bf' : 'rgb(4 134 96)')
+)
 
 const hasLiveUrl = computed(() => props.project.liveUrl)
 const hasReadMoreUrl = computed(
@@ -77,3 +96,14 @@ const urlButtonHref = computed(() =>
   hasLiveUrl.value ? props.project.liveUrl : props.project.readMoreUrl
 )
 </script>
+
+<style scoped>
+.category-pill {
+  color: var(--pill-color);
+  background-color: color-mix(in srgb, var(--pill-color) 14%, transparent);
+}
+.dark .category-pill {
+  color: color-mix(in srgb, var(--pill-color) 55%, white);
+  background-color: color-mix(in srgb, var(--pill-color) 30%, transparent);
+}
+</style>
