@@ -69,6 +69,18 @@ export default defineNuxtConfig({
 
   content: {},
 
+  hooks: {
+    // GSAP is only for the home page intro. Without this, every visit fetches it.
+    'build:manifest': (manifest) => {
+      for (const [key, item] of Object.entries(manifest)) {
+        if (key.includes('node_modules/gsap/')) {
+          item.prefetch = false
+          item.preload = false
+        }
+      }
+    }
+  },
+
   vite: {
     css: {
       preprocessorOptions: {

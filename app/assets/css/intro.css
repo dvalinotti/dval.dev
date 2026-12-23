@@ -17,3 +17,20 @@ html.intro body {
 html.intro main {
   overflow-x: hidden;
 }
+/* Letter overlay, see splitLetters.ts */
+.intro-split {
+  position: relative;
+  color: transparent;
+}
+.intro-letters {
+  position: absolute;
+  left: 0;
+  top: 0;
+  user-select: none;
+}
+.intro-letter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: pre;
+}

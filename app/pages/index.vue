@@ -166,6 +166,8 @@ if (import.meta.server) {
   })
 }
 
+useHeroIntro()
+
 useHead({
   title: 'Home',
   meta: [
