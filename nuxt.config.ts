@@ -1,3 +1,5 @@
+import { headScript } from './head-script'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   telemetry: false,
@@ -22,7 +24,8 @@ export default defineNuxtConfig({
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' }
       ],
-      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.png' }]
+      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.png' }],
+      script: [{ innerHTML: headScript, tagPriority: 'critical' }]
     }
   },
 
@@ -65,6 +68,18 @@ export default defineNuxtConfig({
   },
 
   content: {},
+
+  hooks: {
+    // GSAP is only for the home page intro. Without this, every visit fetches it.
+    'build:manifest': (manifest) => {
+      for (const [key, item] of Object.entries(manifest)) {
+        if (key.includes('node_modules/gsap/')) {
+          item.prefetch = false
+          item.preload = false
+        }
+      }
+    }
+  },
 
   vite: {
     css: {

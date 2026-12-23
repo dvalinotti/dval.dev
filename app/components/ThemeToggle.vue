@@ -22,16 +22,8 @@ function toggleTheme() {
 }
 
 onMounted(() => {
-  if (
-    localStorage.theme === 'dark' ||
-    (!('theme' in localStorage) &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches)
-  ) {
-    document.documentElement.classList.add('dark')
-    isDark.value = true
-  } else {
-    document.documentElement.classList.remove('dark')
-  }
+  // head-script.ts has already applied the theme.
+  isDark.value = document.documentElement.classList.contains('dark')
 })
 </script>
 

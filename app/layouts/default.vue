@@ -1,17 +1,15 @@
 <template>
   <main class="bg-white dark:bg-gray-900 overflow-y-hidden">
     <NavMenu :show="showMenu" :items="navItems" @close="toggleShowMenu" />
-    <NavBar :items="navItems" @show-menu="toggleShowMenu" />
+    <NavBar data-intro="rest" :items="navItems" @show-menu="toggleShowMenu" />
     <div class="page">
       <slot />
     </div>
-    <Footer :items="navItems" />
+    <Footer data-intro="rest" :items="navItems" />
     <Modal :show="showModal" @close="toggleShowModal">
       <div class="flex flex-col justify-center items-center">
         <DoorButton />
-        <p class="poppins text-2xl font-bold mt-4 dark:text-white">
-          The door beckons.
-        </p>
+        <p class="text-2xl font-bold mt-4 dark:text-white">The door beckons.</p>
       </div>
     </Modal>
   </main>
@@ -19,6 +17,22 @@
 
 <script setup lang="ts">
 import * as koco from 'ko-co'
+import alloUrl from '~/assets/fonts/AlloVariableFriendly-latin.woff2?url'
+
+// Server only: in the browser this URL is absolute and would be added twice.
+if (import.meta.server) {
+  useHead({
+    link: [
+      {
+        rel: 'preload',
+        as: 'font',
+        type: 'font/woff2',
+        crossorigin: 'anonymous',
+        href: alloUrl
+      }
+    ]
+  })
+}
 
 const navItems = [
   { label: 'Home', path: '/' },
@@ -52,15 +66,6 @@ onBeforeUnmount(() => {
 
 <style lang="scss">
 html {
-  font-family:
-    'Source Sans Pro',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    Arial,
-    sans-serif;
   font-size: 16px;
   word-spacing: 1px;
   -ms-text-size-adjust: 100%;
