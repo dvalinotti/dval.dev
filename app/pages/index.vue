@@ -4,9 +4,13 @@
       <div
         class="w-full max-w-4xl mx-auto flex flex-col-reverse md:flex-row justify-center items-center">
         <div class="lg:pr-4 relative z-10">
-          <span class="text-lg italic leading-3">Hi, my name is</span>
-          <h1 class="h-underline font-bold">Dan Valinotti.</h1>
-          <p class="p-4 bg-gray-100 max-w-sm dark:bg-gray-700 bg-opacity-80">
+          <div data-intro="name">
+            <span class="text-lg italic leading-3">Hi, my name is</span>
+            <h1 class="h-underline font-bold">Dan Valinotti.</h1>
+          </div>
+          <p
+            data-intro="bio"
+            class="p-4 bg-gray-100 max-w-sm dark:bg-gray-700 bg-opacity-80">
             I am a Full-Stack Software Engineer with a passion for building
             clean, performant, and accessible websites and applications.
             Adaptable, design oriented, and user-focused applications are my
@@ -14,11 +18,12 @@
           </p>
         </div>
         <div
+          data-intro="photo"
           class="flex items-center justify-center p-6 md:p-0 md:pl-16 lg:pl-24">
           <Avatar />
         </div>
       </div>
-      <div class="section">
+      <div data-intro="rest" class="section">
         <span class="text-lg italic leading-3">My Guiding</span>
         <h2 class="text-6xl h-underline font-bold">Principles.</h2>
         <div class="w-full flex-col-start justify-start">
@@ -82,7 +87,7 @@
           </div>
         </div>
       </div>
-      <div class="section">
+      <div data-intro="rest" class="section">
         <span class="text-lg italic leading-3">My latest</span>
         <h2 class="text-6xl h-underline font-bold dark:text-white">
           Blog Posts.
@@ -104,7 +109,7 @@
           </ButtonSimple>
         </NuxtLink>
       </div>
-      <div class="section">
+      <div data-intro="rest" class="section">
         <span class="text-lg italic leading-3">My recent</span>
         <h2 class="text-6xl h-underline font-bold dark:text-white">
           Projects.
@@ -170,7 +175,11 @@ useHead({
     }
   ],
   script: [
-    { src: 'https://identity.netlify.com/v1/netlify-identity-widget.js' }
+    // async: without it, this third-party script holds up the first paint.
+    {
+      src: 'https://identity.netlify.com/v1/netlify-identity-widget.js',
+      async: true
+    }
   ]
 })
 </script>

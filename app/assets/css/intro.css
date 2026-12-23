@@ -1,0 +1,19 @@
+/*
+ * Home page intro. <html> has class "intro" while it waits or plays: added by
+ * head-script.ts, removed when the intro ends. Opacity keeps the content
+ * available to screen readers.
+ */
+html.intro [data-intro='name'],
+html.intro [data-intro='photo'],
+html.intro [data-intro='bio'],
+html.intro [data-intro='rest'] {
+  opacity: 0;
+}
+/* A click only skips; it can't open a link nobody can see yet. */
+html.intro body {
+  pointer-events: none;
+}
+/* The falling photo starts larger than the screen. */
+html.intro main {
+  overflow-x: hidden;
+}

@@ -1,11 +1,14 @@
 <template>
   <main class="bg-white dark:bg-gray-900 overflow-y-hidden">
     <NavMenu :show="showMenu" :items="navItems" @close="toggleShowMenu" />
-    <NavBar :items="navItems" @show-menu="toggleShowMenu" />
+    <NavBar
+      data-intro="rest"
+      :items="navItems"
+      @show-menu="toggleShowMenu" />
     <div class="page">
       <slot />
     </div>
-    <Footer :items="navItems" />
+    <Footer data-intro="rest" :items="navItems" />
     <Modal :show="showModal" @close="toggleShowModal">
       <div class="flex flex-col justify-center items-center">
         <DoorButton />

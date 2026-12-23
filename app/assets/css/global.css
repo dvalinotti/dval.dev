@@ -21,6 +21,8 @@ html.dark {
   height: 2px;
   background: #0087d6;
   z-index: -1;
+  transform: scaleX(var(--underline-scale, 1));
+  transform-origin: left;
 }
 .page-header {
   font-weight: 800;

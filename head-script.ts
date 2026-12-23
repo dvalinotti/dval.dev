@@ -1,6 +1,11 @@
 /**
  * Runs inline in <head>, before anything is drawn. Plain browser JavaScript:
  * it is shipped as written, without a build step.
+ *
+ * 1. Applies the saved or system theme, so dark mode never flashes white.
+ * 2. Decides whether the home page intro may play. If so, it hides the page
+ *    (class "intro", see intro.css) and offers window.__intro to useHeroIntro.
+ *    If nothing claims it in time, or the visitor acts first, the page appears.
  */
 export const headScript = `
 (function () {
@@ -16,5 +21,41 @@ export const headScript = `
   ) {
     root.classList.add('dark')
   }
+
+  if (location.pathname !== '/' || location.hash) return
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  try {
+    if (sessionStorage.getItem('intro-played')) return
+    sessionStorage.setItem('intro-played', '1')
+  } catch (e) {
+    return
+  }
+
+  var events = ['wheel', 'touchmove', 'pointerdown', 'keydown']
+  var waiting = true
+  function stopWaiting() {
+    waiting = false
+    clearTimeout(timer)
+    events.forEach(function (name) {
+      removeEventListener(name, end)
+    })
+  }
+  function end() {
+    stopWaiting()
+    root.classList.remove('intro')
+  }
+  var timer = setTimeout(end, 1500)
+  events.forEach(function (name) {
+    addEventListener(name, end, { passive: true })
+  })
+  window.__intro = {
+    claim: function () {
+      if (!waiting) return false
+      stopWaiting()
+      return true
+    },
+    end: end
+  }
+  root.classList.add('intro')
 })()
 `
