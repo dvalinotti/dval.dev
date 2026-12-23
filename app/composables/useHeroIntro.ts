@@ -28,7 +28,13 @@ const INTRO = {
   skip: 0.2
 }
 
-const SKIP_EVENTS = ['wheel', 'touchmove', 'pointerdown', 'keydown'] as const
+const SKIP_EVENTS = [
+  'wheel',
+  'scroll',
+  'touchmove',
+  'pointerdown',
+  'keydown'
+] as const
 
 const find = (name: string) =>
   document.querySelector<HTMLElement>(`[data-intro='${name}']`)!
@@ -63,7 +69,9 @@ function play(gsap: Gsap, onEnd: () => void) {
   const drop = find('photo-drop')
   const blob = find('blob')
   const bio = find('bio')
-  const rest = [...document.querySelectorAll<HTMLElement>("[data-intro='rest']")]
+  const rest = [
+    ...document.querySelectorAll<HTMLElement>("[data-intro='rest']")
+  ]
   const heading = name.querySelector('h1')!
   const animated = [name, photo, drop, blob, bio, heading, ...rest]
 
@@ -73,14 +81,22 @@ function play(gsap: Gsap, onEnd: () => void) {
     { width: document.documentElement.clientWidth, height: window.innerHeight },
     window.matchMedia('(min-width: 768px)').matches
   )
-  const lines = ([...name.children] as HTMLElement[]).map(splitLetters)
-  const letters = lines.flatMap((line) => line.letters)
+  const lines: ReturnType<typeof splitLetters>[] = []
   const width = window.innerWidth
   const random = gsap.utils.random
   const { letterDrop, squash } = INTRO
 
   const timeline = gsap.timeline({ onComplete: finish })
-  const context = gsap.context(() => {
+  const context = gsap.context(() => {})
+  let skipping = false
+  let finished = false
+
+  function build() {
+    for (const line of name.children) {
+      lines.push(splitLetters(line as HTMLElement))
+    }
+    const letters = lines.flatMap((line) => line.letters)
+
     gsap.set(name, { ...center, opacity: 1 })
     gsap.set(photo, { ...aside.photo, opacity: 1 })
     gsap.set(drop, { opacity: 0 })
@@ -93,8 +109,7 @@ function play(gsap: Gsap, onEnd: () => void) {
       .from(
         letters,
         {
-          y: () =>
-            -random(letterDrop.min, letterDrop.max) * window.innerHeight,
+          y: () => -random(letterDrop.min, letterDrop.max) * window.innerHeight,
           rotation: () => random(-letterDrop.tilt, letterDrop.tilt),
           duration: INTRO.letters.duration,
           ease: INTRO.letters.ease,
@@ -191,9 +206,12 @@ function play(gsap: Gsap, onEnd: () => void) {
         },
         INTRO.rest.at
       )
-  })
+  }
 
   function skip() {
+    // Once only: scrolling sends a stream of events, and each would slow it down.
+    if (skipping) return
+    skipping = true
     const left = timeline.duration() - timeline.time()
     timeline.timeScale(Math.max(1, left / INTRO.skip))
   }
@@ -201,12 +219,6 @@ function play(gsap: Gsap, onEnd: () => void) {
     // Phone address bars change the height while scrolling; that is no resize.
     if (window.innerWidth !== width) skip()
   }
-  SKIP_EVENTS.forEach((event) =>
-    window.addEventListener(event, skip, { passive: true })
-  )
-  window.addEventListener('resize', onResize)
-
-  let finished = false
   function finish() {
     if (finished) return
     finished = true
@@ -220,6 +232,17 @@ function play(gsap: Gsap, onEnd: () => void) {
     })
     onEnd()
   }
+
+  try {
+    context.add(build)
+  } catch (error) {
+    finish()
+    throw error
+  }
+  SKIP_EVENTS.forEach((event) =>
+    window.addEventListener(event, skip, { passive: true })
+  )
+  window.addEventListener('resize', onResize)
   return finish
 }
 

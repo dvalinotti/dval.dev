@@ -31,7 +31,7 @@ export const headScript = `
     return
   }
 
-  var events = ['wheel', 'touchmove', 'pointerdown', 'keydown']
+  var events = ['wheel', 'scroll', 'touchmove', 'pointerdown', 'keydown']
   var waiting = true
   function stopWaiting() {
     waiting = false
@@ -48,6 +48,28 @@ export const headScript = `
   events.forEach(function (name) {
     addEventListener(name, end, { passive: true })
   })
+
+  // A tap's click lands on whatever is there when the finger lifts, so a tap
+  // that skips the intro would press the control it just revealed. Drop it.
+  var pressedDuringIntro = false
+  function onPress() {
+    pressedDuringIntro = root.classList.contains('intro')
+    if (!pressedDuringIntro) {
+      removeEventListener('pointerdown', onPress, true)
+      removeEventListener('click', onClick, true)
+    }
+  }
+  function onClick(event) {
+    // detail is 0 for clicks from a keyboard or screen reader.
+    if (pressedDuringIntro && event.detail) {
+      event.preventDefault()
+      event.stopPropagation()
+    }
+    pressedDuringIntro = false
+  }
+  addEventListener('pointerdown', onPress, true)
+  addEventListener('click', onClick, true)
+
   window.__intro = {
     claim: function () {
       if (!waiting) return false
