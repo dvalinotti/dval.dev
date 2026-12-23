@@ -42,6 +42,12 @@ export default defineNuxtConfig({
       enabled: false
     },
     registerType: 'autoUpdate',
+    // Precache payloads only, and never answer an unknown URL with the home page.
+    // The module's defaults show returning visitors "/" when they open a new post.
+    generateSW: {
+      globPatterns: [],
+      navigateFallback: undefined
+    },
     manifest: {
       name: 'dval.dev',
       short_name: 'dval.dev',
@@ -51,6 +57,8 @@ export default defineNuxtConfig({
   },
 
   image: {
+    // Nuxt Image 2 dropped this size from its defaults.
+    screens: { xs: 320 },
     cloudinary: {
       baseURL: 'https://res.cloudinary.com/djrhjpihn/image/upload/'
     }
