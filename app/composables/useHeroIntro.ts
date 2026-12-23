@@ -22,8 +22,8 @@ const INTRO = {
   squash: { at: 1.7, down: 0.1, up: 0.2, x: 1.06, y: 0.94 },
   splat: { at: 1.7, duration: 0.4, ease: 'back.out(2.2)', rotation: -20 },
   settle: { at: 2.3, duration: 0.6, ease: 'power3.inOut' },
-  bio: { at: 2.3, duration: 0.6, ease: 'power2.out', y: 32 },
-  rest: { at: 2.5, duration: 0.5, ease: 'power1.out' },
+  bio: { duration: 0.6, ease: 'power2.out', rise: 32 }, // moves with settle
+  rest: { at: 2.5, duration: 0.5, ease: 'power2.in' }, // faint until the hero clears
   latePhoto: 0.2,
   skip: 0.2
 }
@@ -86,7 +86,8 @@ function play(gsap: Gsap, onEnd: () => void) {
     gsap.set(drop, { opacity: 0 })
     gsap.set(blob, { scale: 0 })
     gsap.set(heading, { '--underline-scale': 0 })
-    gsap.set(bio, { y: INTRO.bio.y })
+    // Starts just below the name, so the two never cross on the way up.
+    gsap.set(bio, { y: aside.name.y + INTRO.bio.rise })
 
     timeline
       .from(
@@ -163,7 +164,7 @@ function play(gsap: Gsap, onEnd: () => void) {
         INTRO.splat.at
       )
       .to(
-        [name, photo],
+        [name, photo, bio],
         {
           x: 0,
           y: 0,
@@ -175,12 +176,11 @@ function play(gsap: Gsap, onEnd: () => void) {
       .to(
         bio,
         {
-          y: 0,
           opacity: 1,
           duration: INTRO.bio.duration,
           ease: INTRO.bio.ease
         },
-        INTRO.bio.at
+        INTRO.settle.at
       )
       .to(
         rest,
