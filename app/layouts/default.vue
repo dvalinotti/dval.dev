@@ -1,10 +1,7 @@
 <template>
   <main class="bg-white dark:bg-gray-900 overflow-y-hidden">
     <NavMenu :show="showMenu" :items="navItems" @close="toggleShowMenu" />
-    <NavBar
-      data-intro="rest"
-      :items="navItems"
-      @show-menu="toggleShowMenu" />
+    <NavBar data-intro="rest" :items="navItems" @show-menu="toggleShowMenu" />
     <div class="page">
       <slot />
     </div>
@@ -12,9 +9,7 @@
     <Modal :show="showModal" @close="toggleShowModal">
       <div class="flex flex-col justify-center items-center">
         <DoorButton />
-        <p class="text-2xl font-bold mt-4 dark:text-white">
-          The door beckons.
-        </p>
+        <p class="text-2xl font-bold mt-4 dark:text-white">The door beckons.</p>
       </div>
     </Modal>
   </main>
