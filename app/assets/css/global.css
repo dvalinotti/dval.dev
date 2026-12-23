@@ -23,7 +23,6 @@ html.dark {
   z-index: -1;
 }
 .page-header {
-  font-family: 'Poppins';
   font-weight: 800;
   font-size: 2.25em;
   margin-top: 0;
@@ -33,7 +32,4 @@ html.dark {
 .link {
   font-weight: bold;
   text-decoration: underline;
-}
-.poppins {
-  font-family: 'Poppins';
 }

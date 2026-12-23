@@ -129,6 +129,8 @@
 </template>
 
 <script setup lang="ts">
+import alloObliqueUrl from '~/assets/fonts/Allo-Oblique-latin.woff2?url'
+
 const { data: blogPosts } = await useAsyncData('home-blog', () =>
   queryCollection('blog').order('date', 'DESC').limit(3).all()
 )
@@ -143,6 +145,21 @@ const projects = computed(() =>
     .sort((a, b) => (a.position as number) - (b.position as number))
     .slice(0, 3)
 )
+
+// Server only: in the browser this URL is absolute and would be added twice.
+if (import.meta.server) {
+  useHead({
+    link: [
+      {
+        rel: 'preload',
+        as: 'font',
+        type: 'font/woff2',
+        crossorigin: 'anonymous',
+        href: alloObliqueUrl
+      }
+    ]
+  })
+}
 
 useHead({
   title: 'Home',
@@ -161,15 +178,11 @@ useHead({
 <style lang="scss" scoped>
 h1,
 h2 {
-  font-family: 'Poppins';
   font-size: 3rem;
   line-height: 1;
   position: relative;
   width: max-content;
   margin-bottom: 2rem;
-}
-h3 {
-  font-family: 'Poppins';
 }
 
 .sidebar {

@@ -22,7 +22,6 @@ const isActive = computed(() => {
 
 <style lang="scss" scoped>
 a.nav-link {
-  font-family: 'Poppins';
   position: relative;
   &.active {
     font-weight: bold;

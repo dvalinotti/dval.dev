@@ -78,7 +78,6 @@ footer {
 }
 footer a.nuxt-link {
   position: relative;
-  font-family: 'Poppins';
   transition: color 0.25s ease-in-out;
 }
 footer a.nuxt-link:hover {

@@ -37,7 +37,6 @@ const isExternal = computed(() => {
 <style lang="scss" scoped>
 a {
   position: relative;
-  font-family: 'Poppins';
   transition: color 0.25s ease-in-out;
 }
 a:hover {
