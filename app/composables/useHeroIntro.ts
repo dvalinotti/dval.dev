@@ -15,7 +15,7 @@ type Gsap = (typeof import('gsap'))['gsap']
 /** Seconds. "at" is measured from the start of the intro. */
 const INTRO = {
   letters: { at: 0, spread: 0.5, duration: 0.6, ease: 'bounce.out' },
-  letterDrop: { min: 0.35, max: 0.6, tilt: 25 }, // height: share of the screen
+  letterDrop: { min: 0.12, max: 0.22, tilt: 25, fade: 0.15 }, // height: share of the screen
   underline: { at: 1, duration: 0.25, ease: 'power2.out' },
   aside: { at: 1.1, duration: 0.4, ease: 'power3.inOut' },
   photo: { at: 1.3, duration: 0.4, ease: 'power2.in', scale: 2.6 },
@@ -121,7 +121,7 @@ function play(gsap: Gsap, onEnd: () => void) {
         letters,
         {
           opacity: 0,
-          duration: 0.1,
+          duration: letterDrop.fade,
           ease: 'none',
           stagger: { amount: INTRO.letters.spread }
         },
