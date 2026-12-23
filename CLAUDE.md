@@ -19,9 +19,9 @@ Personal website and blog for Dan Valinotti at dval.dev. Built with Nuxt 4 (Vue 
 - **Framework**: Nuxt 4 (Vue 3) with static generation via `nuxi generate`
 - **Language**: TypeScript with `<script setup lang="ts">` throughout
 - **Content**: Blog posts and project pages are Markdown files in `content/` managed by `@nuxt/content` v3. Collections defined in `content.config.ts`. Content queried via `queryCollection()`.
-- **Styling**: TailwindCSS (with `@tailwindcss/typography` plugin, dark mode via `class` strategy) + SCSS variables in `assets/scss/variables.scss`
-- **Components**: Auto-imported (Nuxt default). FontAwesome icons use the `<Fa>` component name (registered via `plugins/fontawesome.ts`).
-- **Pages**: `pages/blog/[slug].vue` renders individual blog posts, `pages/blog/tags/[slug].vue` handles tag filtering. `pages/projects.vue` lists projects from `content/projects/`.
+- **Styling**: TailwindCSS (with `@tailwindcss/typography` plugin, dark mode via `class` strategy) + SCSS variables in `app/assets/scss/variables.scss`
+- **Components**: Auto-imported (Nuxt default). FontAwesome icons use the `<Fa>` component name (registered via `app/plugins/fontawesome.ts`).
+- **Pages**: `app/pages/blog/[slug].vue` renders individual blog posts, `app/pages/blog/tags/[slug].vue` handles tag filtering. `app/pages/projects.vue` lists projects from `content/projects/`.
 - **Analytics**: Plausible.io (via `@nuxtjs/plausible` module)
 - **PWA**: Enabled via `@vite-pwa/nuxt`
 - **Images**: `@nuxt/image` with `<NuxtPicture>` components
